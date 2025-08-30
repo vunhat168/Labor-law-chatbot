@@ -1,0 +1,239 @@
+/* Reset CSS */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Container chính của chatbot */
+.chatbot-container {
+  width: 95%;
+  max-width: 1200px;
+  height: 95vh;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Times New Roman", serif;
+  background-color: #f9f9f9;
+  margin: 0 auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Header của chatbot */
+.chat-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px;
+  background-color: #e083ff;
+  color: rgb(0, 0, 0);
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* Nút New Chat */
+.new-chat-btn {
+  position: absolute;
+  right: 20px;
+  background-color: #640065;
+  border: none;
+  width: 40px; /* Đặt kích thước cố định */
+  height: 40px; /* Đặt kích thước cố định */
+  border-radius: 50%; /* Làm tròn nút */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: background-color 0.3s ease;
+}
+
+.new-chat-btn:hover {
+  background-color: #c000c7; /* Hiệu ứng hover */
+}
+
+/* Cửa sổ hiển thị tin nhắn */
+.chat-window {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  position: relative; /* Thêm để hỗ trợ căn giữa */
+
+}
+/* Container chứa icon và ô hội thoại */
+.message-container {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+/* Icon đại diện */
+.icon-container {
+  font-size: 30px;
+  margin: 0 10px;
+}
+
+.user-icon {
+  order: 2;
+}
+
+.bot-icon {
+  order: 0;
+}
+
+/* Ô hội thoại */
+.message {
+  padding: 8px 20px;
+  border-radius: 25px;
+  max-width: 70%;
+  word-wrap: break-word;
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.message.user {
+  background-color: #eac2f7;
+  color: rgb(0, 0, 0);
+  margin-left: auto;
+  order: 1;
+}
+
+.message.bot {
+  background-color: #e1e1e1;
+  color: #333;
+  margin-right: auto;
+  order: 1;
+}
+
+/* Hiệu ứng di chuyển lên xuống */
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Container chứa các dấu chấm */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Tăng khoảng cách giữa các dấu chấm */
+  padding: 8px 1px; /* Tăng padding để container to hơn */
+}
+
+/* Style cho từng dấu chấm */
+.typing-indicator .dot {
+  font-size: 8px; /* Kích thước của dấu chấm */
+  color: #333; /* Màu của dấu chấm */
+  animation: bounce 1.2s infinite; /* Áp dụng hiệu ứng bounce */
+}
+
+/* Delay cho từng dấu chấm để tạo hiệu ứng tuần tự */
+.typing-indicator .dot1 {
+  animation-delay: 0s;
+}
+.typing-indicator .dot2 {
+  animation-delay: 0.4s;
+}
+.typing-indicator .dot3 {
+  animation-delay: 0.8s;
+}
+
+/* Thanh nhập tin nhắn */
+.input-container {
+  display: flex;
+  padding: 15px;
+  background-color: #f1f1f1;
+}
+
+.input-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+
+/* Button gửi tin nhắn */
+.input-container button {
+  position: absolute;
+  right: 10px;
+  background-color: #640065;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Button khi bị disabled */
+.input-container button.disabled {
+  opacity: 0.3; /* Làm mờ button */
+  cursor: not-allowed; /* Hiển thị cursor "not-allowed" */
+}
+
+.input-container button:not(.disabled):hover {
+  background-color: #c000c7; /* Hiệu ứng hover khi button không bị disabled */
+}
+
+
+.welcome-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+}
+
+.welcome-message {
+  font-size: 18px;
+  color: #000000;
+  background-color: #ffffff;
+  padding: 20px 200px;
+  border-radius: 40px;
+  display: inline-block;
+  max-width: 80%;
+  /* box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); */
+}
+.message {
+  white-space: pre-wrap !important; /* Đảm bảo xuống dòng được giữ nguyên */
+}
+
+.chat-input {
+  width: 100%;
+  min-height: 80px;
+  max-height: 200px;
+  resize: none;
+  padding: 12px;
+  border: 1px solid #aaa;
+  border-radius: 12px;
+  font-size: 18px;
+  font-family: "Times New Roman", serif;
+  line-height: 1.6;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.chat-input::placeholder {
+  font-family: "Times New Roman", serif;
+  color: #999;
+}
